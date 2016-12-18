@@ -50,3 +50,42 @@ Second identify the websocket API link of your target exchange. Change it in the
 
 Third identify how to subscribe the order book and trades. In the method "on_open_handler" of the exchange interface class, the subscription is sent out immediately after the socket is successfully open. You can just change the return values of the two methods "get_order_book_subscription_string" and "get_trades_subscription_string". It is expected to return the subscription json string as mentioned in exchange API specification.
 
+Before you give a try, remember to comment out the default logic in method "on_message_handler". The default logic is only for BitMEX API and very unlikely it is same as your exchange. So, instead of running in default logic, print the API messages out first and investigate.
+
+### 4. Fine tune
+
+If you successfully subscribes and prints out message from the target exchange API, congratulations - it is a huge step and I may say it doesn't take long for you to finish it. Investigate the message and see how the order book and trade messages arrives. 
+
+Then try to write the methods "parse_l2_depth" and "parse_trade". First in method "parse_l2_depth", you have to identify the following fields:
+
+> a) Bids
+
+> b) Asks
+
+> c) Timestamp (Optional) 
+
+In most cases, the exchange API can provide you the price depth up to 5 or 20 levels. We just need to take 5 only. Sometimes the exchange API provides you the timestamp of the depth, but sometimes it won't and in such case you can just take the current timestamp (remember to convert it to UTC time). 
+
+Second in method "parse_trade", normally the exchange API returns a number of trades. You need to pass the trade one by one into the method "parse_trade". Again, you have to identify the following fields:
+
+> a) Trade ID
+
+> b) Trade side
+
+> c) Trade price
+
+> d) Trade volume
+
+> e) Trade timestamp (Optional)
+
+Trade ID is the unique key to identify the trade from the exchange side. It is critical as the field is used in recovery. Once the application is restarted, it is assumed to get the trade starting from the last exchange trade ID and filtered out those before the last exchange trade ID to prevent trade duplication. At the same time, trade price, volume and side are common trade information provided by most exchanges and they are easily identified normally. Trade timestamp, same as the price depth case, is sometimes provided and you can default it as current time if it is not.
+
+If all the fields are successfully identified, you can try to insert it into the database by calling methods "ExchangeGateway.insert_order_book" and "ExchangeGateway.insert_trade". 
+
+### 5. Almost done
+
+If you successfully insert the order book and trades into the database, you are almost done. What you have do in the remaining are:
+
+#### i. Create subscription
+
+Create the subscription record in the file [subscription.ini](https://github.com/gavincyi/BitcoinExchangeFH/blob/master/subscriptions.ini). 
