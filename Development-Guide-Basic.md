@@ -10,4 +10,4 @@ The page is the fundamental development guide for developers. Before and after f
                 self.insert_order_book(instmt)
 ```
 
-2. Trade ID should be an unique identifier of a trade (although it is not a key in the database). In most cases exchange provides you the trade ID and you can just map the value directly. But in some special case the exchange does not (actually I never understand why such exchanges are counter intuitive). Please try to construct an unique trade ID for each trade. 
+2. Trade ID should be an unique identifier of a trade (although it is not a key in the database). In most cases exchange provides you the trade ID and you can just map the value directly. But in some special case the exchange does not (actually I never understand why such exchanges are counter intuitive). The simplest case is the trade ID is same as the row number. But in such case there is no way to recover.
