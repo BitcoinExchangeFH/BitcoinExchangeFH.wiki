@@ -88,4 +88,22 @@ If you successfully insert the order book and trades into the database, you are 
 
 #### i. Create subscription
 
-Create the subscription record in the file [subscription.ini](https://github.com/gavincyi/BitcoinExchangeFH/blob/master/subscriptions.ini). 
+Create the subscription record in the file [subscription.ini](https://github.com/gavincyi/BitcoinExchangeFH/blob/master/subscriptions.ini). The exchange name should be same as your return value of method "get_exchange_name". 
+
+#### ii. Add exchange gateway
+
+Append your exchange gateway in the script [bitcoinexchangefh.py](https://github.com/gavincyi/BitcoinExchangeFH/blob/master/python/bitcoinexchangefh.py). First include your script in the header. 
+
+```
+from exch_xxxxx import ExchGwXxxxx
+```
+
+Then add exchange in the gateway list.
+
+```
+exch_gws.append(ExchGwXxxxx(db_client))
+```
+
+#### iii. Checking
+
+Please refer to [Development Guide Basic](https://github.com/gavincyi/BitcoinExchangeFH/wiki/Development-Guide-Basic) to check finally if all the requirements are met.
