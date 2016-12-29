@@ -2,6 +2,8 @@
 
 [[Home]]
 
+[[FAQ]]
+
 # Development Guide
 
 [[Development Guide Basic]]
